@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐞 Miraculous Fashion Show</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: linear-gradient(135deg, #160c20, #3b102d, #170b1d);
+    min-height: 100vh;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #17111e;
+    border-bottom: 3px solid #ff3972;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: #ff477d;
+}
+
+.stats {
+    display: flex;
+    gap: 12px;
+}
+
+.stat {
+    background: #302433;
+    padding: 10px 18px;
+    border-radius: 20px;
+}
+
+.game {
+    display: grid;
+    grid-template-columns: 300px 1fr 320px;
+    gap: 15px;
+    padding: 15px;
+}
+
+.panel,
+.stage {
+    background: #18131f;
+    border: 2px solid #58223d;
+    border-radius: 20px;
+    padding: 15px;
+}
+
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.tab {
+    padding: 10px 5px;
+    border: none;
+    border-radius: 10px;
+    background: #302734;
+    color: white;
+}
+
+.tab.active {
+    background: #ed356b;
+}
+
+.items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.item {
+    min-height: 90px;
+    background: #29212e;
+    color: white;
+    border: 2px solid transparent;
+    border-radius: 14px;
+}
+
+.item:hover {
+    border-color: #ff4f82;
+    transform: scale(1.04);
+}
+
+.emoji {
+    display: block;
+    font-size: 30px;
+}
+
+.locked {
+    opacity: .45;
+}
+
+.stage {
+    min-height: 570px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        #73d6ff 0%,
+        #d9f7ff 55%,
+        #f28ca9 55%,
+        #b95075 100%
+    );
+}
+
+.eiffel {
+    position: absolute;
+    right: 30px;
+    top: 70px;
+    font-size: 150px;
+    opacity: .25;
+}
+
+.theme {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: #281429;
+    padding: 15px;
+    border-radius: 15px;
+    border: 2px solid #ff477b;
+}
+
+.theme b {
+    color: #ff6d9a;
+    font-size: 20px;
+}
+
+/* CHARACTER */
+
+.character {
+    position: absolute;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.head {
+    width: 100px;
+    height: 105px;
+    background: #f4c2a4;
+    border-radius: 50%;
+    border: 5px solid #17152c;
+    margin: auto;
+    position: relative;
+}
+
+.hair {
+    position: absolute;
+    width: 105px;
+    height: 70px;
+    top: -10px;
+    left: -7px;
+    background: #17285d;
+    border-radius: 50% 50% 30% 30%;
+}
+
+.face {
+    position: relative;
+    z-index: 2;
+    padding-top: 48px;
+    font-size: 22px;
+}
+
+.body {
+    width: 150px;
+    height: 220px;
+    margin: -2px auto;
+    background: #1c2036;
+    border-radius: 60px 60px 20px 20px;
+    border: 5px solid #17152c;
+    position: relative;
+}
+
+.shirt {
+    position: absolute;
+    top: 30px;
+    left: 25px;
+    width: 90px;
+    height: 65px;
+    background: white;
+    border-radius: 15px;
+}
+
+.belt {
+    position: absolute;
+    top: 105px;
+    left: 20px;
+    width: 100px;
+    height: 18px;
+    background: #ef4675;
+}
+
+.legs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.leg {
+    width: 50px;
+    height: 110px;
+    background: #ed719c;
+    border: 5px solid #17152c;
+    border-radius: 0 0 20px 20px;
+}
+
+/* RIGHT SIDE */
+
+h2 {
+    color: #ff6793;
+}
+
+.mission {
+    background: #29172a;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.bonus {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px;
+}
+
+.vote {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+}
+
+.vcard {
+    text-align: center;
+    background: #29202d;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.avatar {
+    font-size: 40px;
+}
+
+.stars {
+    color: #ff4c87;
+}
+
+.vote button {
+    margin-top: 5px;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background: #ff3972;
+    color: white;
+    font-size: 18px;
+}
+
+/* BOTTOM */
+
+footer {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+}
+
+.nav,
+.submit {
+    border: none;
+    border-radius: 15px;
+    padding: 15px;
+    color: white;
+    font-weight: bold;
+}
+
+.nav {
+    background: #211824;
+    flex: 1;
+}
+
+.submit {
+    flex: 2;
+    background: #ff3972;
+    font-size: 18px;
+}
+
+.nav:hover,
+.submit:hover {
+    background: #ff6390;
+}
+
+#message {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    color: #351329;
+    padding: 15px 25px;
+    border-radius: 30px;
+    display: none;
+    font-weight: bold;
+}
+
+/* MOBILE */
+
+@media(max-width: 900px) {
+    .game {
+        grid-template-columns: 1fr;
+    }
+
+    .stage {
+        min-height: 500px;
+    }
+}
+
+@media(max-width: 500px) {
+    .items {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    footer {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+🐞 MIRACULOUS FASHION SHOW
+</div>
+
+<div class="stats">
+<div class="stat">
+🪙 <span id="coins">500</span>
+</div>
+
+<div class="stat">
+💎 <span id="gems">15</span>
+</div>
+
+<div class="stat">
+⭐ Level <span id="level">1</span>
+</div>
+</div>
+
+</header>
+
+
+<div class="game">
+
+<!-- WARDROBE -->
+
+<section class="panel">
+
+<div class="tabs" id="tabs"></div>
+
+<div class="items" id="items"></div>
+
+</section>
+
+
+<!-- CHARACTER -->
+
+<section class="stage">
+
+<div class="eiffel">🗼</div>
+
+<div class="theme">
+
+✨ THEME ✨
+
+<br>
+
+<b id="theme">Paris in Style</b>
+
+<br>
+
+<small id="themeHint">
+Create a fabulous Parisian look!
+</small>
+
+</div>
+
+
+<div class="character">
+
+<div class="head">
+
+<div class="hair"></div>
+
+<div class="face">
+👀
+<br>
+♡
+</div>
+
+</div>
+
+
+<div class="body">
+
+<div class="shirt"></div>
+
+<div class="belt"></div>
+
+</div>
+
+
+<div class="legs">
+
+<div class="leg"></div>
+
+<div class="leg"></div>
+
+</div>
+
+👠 👠
+
+</div>
+
+</section>
+
+
+<!-- MISSIONS -->
+
+<section class="panel">
+
+<h2>🎀 Fashion Mission</h2>
+
+<div class="mission">
+
+<b id="missionTitle">
+Paris in Style
+</b>
+
+<p id="missionText">
+Dress your model for a stylish day in Paris.
+</p>
+
+<div class="bonus">
+🔴 Red item
+<b>+10 🪙</b>
+</div>
+
+<div class="bonus">
+🐞 Ladybug item
+<b>+15 🪙</b>
+</div>
+
+<div class="bonus">
+💎 Accessory
+<b>+10 🪙</b>
+</div>
+
+</div>
+
+
+<h2>💖 Fashion Voting</h2>
+
+<div class="vote">
+
+<div class="vcard">
+
+<div class="avatar">👩🏽‍🦰</div>
+
+<b>Alya</b>
+
+<div class="stars">
+★★★★☆
+</div>
+
+<button onclick="vote()">
+♥
+</button>
+
+</div>
+
+
+<div class="vcard">
+
+<div class="avatar">👱🏼‍♀️</div>
+
+<b>Chloé</b>
+
+<div class="stars">
+★★★☆☆
+</div>
+
+<button onclick="vote()">
+♥
+</button>
+
+</div>
+
+
+<div class="vcard">
+
+<div class="avatar">👦🏽</div>
+
+<b>Nino</b>
+
+<div class="stars">
+★★★★☆
+</div>
+
+<button onclick="vote()">
+♥
+</button>
+
+</div>
+
+</div>
+
+<p style="text-align:center">
+Vote for the best look!
+</p>
+
+</section>
+
+</div>
+
+
+<footer>
+
+<button class="nav" onclick="newTheme()">
+🏠 NEW THEME
+</button>
+
+<button class="nav" onclick="randomLook()">
+🎲 RANDOM LOOK
+</button>
+
+<button class="nav" onclick="shop()">
+🛍️ SHOP
+</button>
+
+<button class="nav" onclick="missions()">
+🏆 MISSIONS
+</button>
+
+<button class="submit" onclick="submitLook()">
+✨ SUBMIT LOOK ✨
+</button>
+
+</footer>
+
+
+<div id="message"></div>
+
+
+<script>
+
+const clothes = {
+
+Hair: [
+["💙","Midnight Blue",0],
+["❤️","Ruby Waves",30],
+["💜","Purple Glow",60],
+["🖤","Shadow Chic",100],
+["🩷","Rose Pop",150],
+["👱","Golden Star",200]
+],
+
+Tops: [
+["👕","Classic Tee",0],
+["🧥","Paris Jacket",35],
+["🎀","Ladybug Top",70],
+["🖤","Night Top",100],
+["💗","Pink Sparkle",130],
+["✨","Magic Blouse",180]
+],
+
+Bottoms: [
+["👖","Pink Jeans",0],
+["👗","Red Skirt",35],
+["🩳","City Shorts",60],
+["🖤","Black Pants",90],
+["💗","Heart Skirt",120],
+["✨","Star Pants",160]
+],
+
+Dresses: [
+["👗","Paris Dress",0],
+["❤️","Ladybug Dress",70],
+["💜","Royal Dress",120],
+["✨","Starlight Dress",180],
+["🩷","Rose Dress",220],
+["🌙","Moon Dress",260]
+],
+
+Shoes: [
+["👠","Pink Heels",0],
+["👟","Sneakers",30],
+["🥾","Hero Boots",60],
+["👢","City Boots",90],
+["👠","Ruby Heels",130],
+["✨","Magic Shoes",170]
+],
+
+Bags: [
+["👜","Pink Bag",0],
+["🎒","City Bag",30],
+["❤️","Ladybug Bag",70],
+["💎","Gem Bag",120],
+["👜","Royal Bag",160],
+["✨","Magic Bag",200]
+],
+
+Accessories: [
+["💎","Sparkles",0],
+["🎀","Bow",25],
+["🐞","Ladybug Charm",60],
+["🕶️","Cool Shades",80],
+["👑","Crown",120],
+["✨","Magic Wings",180]
+]
+
+};
+
+
+let currentTab = "Hair";
+
+let coins = 500;
+
+let score = 0;
+
+let unlocked = new Set([
+"Hair0",
+"Tops0",
+"Bottoms0",
+"Dresses0",
+"Shoes0",
+"Bags0",
+"Accessories0"
+]);
+
+
+const themes = [
+
+["Paris in Style",
+"Create a fabulous Parisian look!"],
+
+["Ladybug Power",
+"Use red, black or a heroic accessory!"],
+
+["Royal Ball",
+"Make your model look like Paris royalty!"],
+
+["Night in Paris",
+"Create a glamorous evening look!"],
+
+["Sweet & Sparkly",
+"Add pink, sparkle and something magical!"]
+
+];
+
+
+function renderTabs() {
+
+const tabs =
+document.getElementById("tabs");
+
+tabs.innerHTML =
+Object.keys(clothes).map(category => `
+
+<button
+class="tab ${category === currentTab ? "active" : ""}"
+onclick="selectTab('${category}')">
+
+${category}
+
+</button>
+
+`).join("");
+
+}
+
+
+function renderItems() {
+
+const items =
+document.getElementById("items");
+
+items.innerHTML =
+clothes[currentTab].map((item,index) => {
+
+const key = currentTab + index;
+
+const owned =
+unlocked.has(key) || item[2] === 0;
+
+return `
+
+<button
+class="item ${owned ? "" : "locked"}"
+onclick="chooseItem(${index})">
+
+<span class="emoji">
+${item[0]}
+</span>
+
+<small>
+${item[1]}
+</small>
+
+<br>
+
+<small>
+
+${owned
+? "OWNED"
+: "🔒 " + item[2] + " 🪙"}
+
+</small>
+
+</button>
+
+`;
+
+}).join("");
+
+}
+
+
+function selectTab(category) {
+
+currentTab = category;
+
+renderTabs();
+
+renderItems();
+
+}
+
+
+function chooseItem(index) {
+
+const item =
+clothes[currentTab][index];
+
+const key =
+currentTab + index;
+
+
+if (!unlocked.has(key) && item[2] > 0) {
+
+if (coins < item[2]) {
+
+showMessage("😢 Not enough coins!");
+
+return;
+
+}
+
+coins -= item[2];
+
+unlocked.add(key);
+
+showMessage("✨ Item unlocked!");
+
+}
+
+score += 5;
+
+updateCoins();
+
+renderItems();
+
+}
+
+
+function updateCoins() {
+
+document.getElementById("coins")
+.textContent = coins;
+
+}
+
+
+function submitLook() {
+
+let reward = 35;
+
+reward += Math.min(score,60);
+
+if(score >= 25) {
+
+reward += 10;
+
+}
+
+coins += reward;
+
+score = 0;
+
+updateCoins();
+
+showMessage(
+"✨ LOOK SUBMITTED! +" +
+reward +
+" coins!"
+);
+
+}
+
+
+function vote() {
+
+coins += 5;
+
+updateCoins();
+
+showMessage(
+"💖 +5 coins for voting!"
+);
+
+}
+
+
+function randomLook() {
+
+Object.keys(clothes).forEach(category => {
+
+const items = clothes[category];
+
+const index =
+Math.floor(Math.random() * items.length);
+
+if(
+items[index][2] <= coins ||
+unlocked.has(category + index)
+) {
+
+chooseItem(index);
+
+}
+
+});
+
+showMessage(
+"🎲 Random look created!"
+);
+
+}
+
+
+function newTheme() {
+
+const theme =
+themes[
+Math.floor(Math.random() * themes.length)
+];
+
+document.getElementById("theme")
+.textContent = theme[0];
+
+document.getElementById("themeHint")
+.textContent = theme[1];
+
+document.getElementById("missionTitle")
+.textContent = theme[0];
+
+document.getElementById("missionText")
+.textContent = theme[1];
+
+score = 0;
+
+showMessage(
+"🐞 New fashion theme!"
+);
+
+}
+
+
+function shop() {
+
+showMessage(
+"🛍️ Choose a locked item to buy it!"
+);
+
+}
+
+
+function missions() {
+
+showMessage(
+"🏆 Mission: Score 25+ points and submit your look!"
+);
+
+}
+
+
+function showMessage(text) {
+
+const message =
+document.getElementById("message");
+
+message.textContent = text;
+
+message.style.display = "block";
+
+clearTimeout(window.messageTimer);
+
+window.messageTimer =
+setTimeout(() => {
+
+message.style.display = "none";
+
+}, 2000);
+
+}
+
+
+renderTabs();
+
+renderItems();
+
+</script>
+
+</body>
+</html>
